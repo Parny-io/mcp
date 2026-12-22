@@ -1,14 +1,16 @@
 # Optional Cursor adapter
 
-The repository is a general Parny MCP integration package. These instructions apply only to its Cursor adapter.
+The repository is a general Parny MCP integration package. These instructions apply only to its Cursor adapter. A signed-in Cursor connection has not been tested yet.
+
+[Who can connect](../README.md#who-can-connect) and [the tools](../README.md#tools) are the same as for every client.
 
 ## Plugin installation
 
 1. Install the repository through Cursor's plugin installation flow.
 2. Set the required PARNY_OAUTH_CLIENT_ID variable to a Parny-approved public client ID.
 3. Enable the Parny MCP server and complete authorization.
-4. Check consent, organization access and available tools.
-5. Perform a safe read, refresh and revocation test.
+4. Sign in with your Parny account, choose the organization and select Connect.
+5. Check the available tools and perform a safe read.
 
 The client ID is public, not a secret. No approved Cursor client ID is bundled. Never enter a client secret or access token in this field.
 
@@ -20,7 +22,7 @@ Merge examples/cursor-mcp.json into Cursor's MCP configuration and supply the en
 
 ## Callback configuration
 
-Cursor documents:
+Cursor documents (checked on 23 December 2026):
 - Desktop: http://localhost:8787/callback
 - Web/Agents: https://www.cursor.com/agents/mcp/oauth/callback
 
