@@ -30,6 +30,7 @@ All tools are read-only. They cannot acknowledge, resolve or change alerts and i
 | --- | --- |
 | list_alerts | Alerts, filtered by status, service, assignee, free text or a time range (since, until). 1 to 100 per page; continue with the returned cursor. |
 | get_alert | One alert, how alerts of its kind behaved over the last 30 days (insights) and its newest comments. |
+| get_alert_insights | How the alerts of all your teams, or of one, behaved over the last 7, 30 or 90 days: totals and the noisiest alerts, false positives, patterns and predictions. |
 | get_alert_timeline | An alert's history: who acknowledged it, when it resolved. Five events per page. |
 | get_alert_comments | An alert's older comments. Five per page. |
 | list_incidents | Incidents, filtered by status, severity, assignee or free text. |
@@ -114,4 +115,6 @@ Never commit tokens, API keys, cookies, customer data or private server source. 
 - [Cursor MCP](https://cursor.com/docs/mcp)
 - [Cursor plugin reference](https://cursor.com/docs/reference/plugins)
 
-The repository owner must choose a distribution license before publication. No license grant is implied by this draft.
+## License
+
+The files in this repository are released under the [MIT License](LICENSE). It does not cover the hosted Parny service.

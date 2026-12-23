@@ -10,7 +10,6 @@
 
 ## Open
 
-- [ ] Choose a license.
 - [ ] Add the public repository URL to the manifest if desired.
 - [ ] Optionally add a brand-approved logo and reference its relative path.
 - [ ] Configure a tested public client ID for Cursor or confirm the per-install configuration experience.
