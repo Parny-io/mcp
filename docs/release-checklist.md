@@ -16,7 +16,7 @@
 
 ## Runtime acceptance for each advertised client
 
-State on 23 December 2026, against the live endpoint:
+State on 24 December 2026, against the live endpoint:
 
 | Check | Claude | ChatGPT | Cursor |
 | --- | --- | --- | --- |
@@ -24,12 +24,14 @@ State on 23 December 2026, against the live endpoint:
 | Safe read with an SRE tool | done | done | open |
 | Safe read with a Developer tool | done | done | open |
 | Token refresh | done | done | open |
+| Changes to alerts and on-call setup, in a test organization | done | open | open |
 | Disconnect and connect again | open | open | open |
 
 Also for each client:
 
 - [ ] Record the tested version and date in a sanitized test record.
 - [ ] Confirm unauthorized organizations and modules are inaccessible.
+- [ ] Confirm a connection without the two permissions lists no tool that makes changes.
 - [ ] For the optional Cursor adapter, confirm variable substitution in auth.CLIENT_ID.
 - [ ] Test Cursor desktop; test Web/Agents separately if advertised.
 

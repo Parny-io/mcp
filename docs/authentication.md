@@ -2,7 +2,7 @@
 
 The hosted Parny MCP endpoint uses OAuth authorization code flow with S256 PKCE. Choose a client/host that supports this flow over remote Streamable HTTP. A local LLM requires an MCP-capable host to perform discovery, authorization and tool calls on its behalf.
 
-## Public discovery checked on 23 December 2026
+## Public discovery checked on 24 December 2026
 
 Protected resource metadata:
 https://mcp.parny.io/.well-known/oauth-protected-resource/v2/mcp
@@ -31,9 +31,11 @@ Additional hosts require host-specific testing. The included Cursor adapter's co
 
 1. The client opens Parny in the browser. Sign in with your Parny account if asked; you return to the same request. A request expires after 10 minutes.
 2. The page names the client, the host it comes from, the host it returns to and what it will be able to read. A client that identifies itself with a metadata document is shown as not verified by Parny. Continue only if you started the connection yourself from the host the page names.
-3. Choose the organization and select Connect. Only organizations with access to the MCP can be connected; an organization with one of the two modules is connected with that module only.
+3. Choose the organization. Under “Also allow it to”, select “Act on alerts” or “Change on-call setup” only if the client should [make changes](../README.md#making-changes); leave both empty to only read. “Change on-call setup” appears only if your role can edit on-call setup. Then select Connect. Only organizations with access to the MCP can be connected; an organization with one of the two modules is connected with that module only.
 
 Your plan, role and membership are checked again after the connection is made. When one of them no longer allows access, the tools stop answering.
+
+The permission to make changes is not an OAuth scope: a client cannot request it, only you can give it on this page. Connecting again from the same client replaces your earlier choice.
 
 An access token is valid for one hour. A refresh token is replaced each time it is used and is valid for 30 days, so a client that stays unused for longer has to sign in again.
 
@@ -41,8 +43,10 @@ An access token is valid for one hour. A refresh token is replaced each time it 
 
 In Parny, open your organization's management page and select MCP connections. It lists your own connections, and the whole organization's for an Organization Owner. Disconnect stops that client from using Parny until it is connected again. You can also disconnect Parny in the client itself.
 
+On the same page an Organization Owner can turn off “Connected AI clients can make changes” for the whole organization. Connections then only read.
+
 ## Acceptance tests
 
-Verify discovery, callback, explicit consent, resource audience, correct organization/module access, tool listing, a safe read, token refresh and revocation. Do not request offline_access unless the provider requires and supports it. Do not combine a Bearer token with an API-key header. Keep credentials out of screenshots, logs and public issues.
+Verify discovery, callback, explicit consent, resource audience, correct organization/module access, tool listing, a safe read, token refresh and revocation. Verify too that a connection made without the two permissions lists no tool that makes changes. Do not request offline_access unless the provider requires and supports it. Do not combine a Bearer token with an API-key header. Keep credentials out of screenshots, logs and public issues.
 
 The MCP service is hosted remotely even when the LLM runs locally. Review data flows and the host's tool approval settings.
